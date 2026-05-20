@@ -65,16 +65,16 @@
         \begin{tikzpicture}[
                 >=Stealth,
                 font=\sffamily,
-                player/.style={circle, minimum size=12pt, inner sep=0pt, line width=0.6pt,
-                font=\sffamily\scriptsize\bfseries, text=white},
+                player/.style={circle, minimum size=15pt, inner sep=0pt, line width=0.6pt,
+                font=\sffamily\footnotesize\bfseries, text=white},
                 fnode/.style={player, fill=faithful, draw=faithful!70},
                 tnode/.style={player, fill=traitor, draw=traitor!70},
                 dnode/.style={player, fill=dead, draw=dead!80, opacity=0.4,
-                font=\sffamily\scriptsize\bfseries, text=black!60},
+                font=\sffamily\footnotesize\bfseries, text=black!60},
                 votearrow/.style={->, line width=0.5pt, opacity=0.6},
                 killarrow/.style={->, line width=1.0pt, traitor, opacity=0.8},
                 panellabel/.style={font=\sffamily\footnotesize\bfseries, anchor=north west},
-                caption/.style={font=\sffamily\scriptsize, text=black!60, align=center},
+                caption/.style={font=\sffamily\Large, align=center},
                 scale=.7,
                 transform shape,
                 ]
@@ -117,7 +117,6 @@
                     % ── Panel A: Roles ──
                     \begin{scope}[shift=(P1)]
                         %\draw[draw=black!20, fill=white, rounded corners=3pt] (-0.3, -0.3) rectangle (\pw+0.3, \ph+0.3);
-                        \node[panellabel] at (0, \ph+0.15) {A};
                         \node[caption] at (\pw/2, \ph-0.05) {Roles};
 
                         \pgfmathsetmacro{\cx}{\pw/2}
@@ -131,18 +130,12 @@
                         % \node[tnode, minimum size=10pt] at (3.35, 0.25) {T};
                         % \node[font=\sffamily\tiny, text=traitor, anchor=west] at (3.55, 0.25) {Traitor};
 
-                        % Player numbers
-                        \foreach \i in {1,...,8} {
-                            \pgfmathsetmacro{\angle}{90 - (\i-1)*45}
-                            \node[font=\sffamily\tiny, text=black!40] at ($(CA) + (\angle:\R+0.3)$) {\i};
-                        }
                     \end{scope}
 
                     \pause
                     % ── Panel B: Night (Murder) ──
                     \begin{scope}[shift=(P2)]
                         %\draw[draw=black!20, fill=white, rounded corners=3pt] (-0.3, -0.3) rectangle (\pw+0.3, \ph+0.3);
-                        \node[panellabel] at (0, \ph+0.15) {B};
                         \node[caption] at (\pw/2, \ph-0.05) {Night: Murder};
 
                         \pgfmathsetmacro{\cx}{\pw/2}
@@ -154,18 +147,13 @@
                         \draw[killarrow, shorten >=3pt, shorten <=3pt] (b-3) -- (b-5);
                         \draw[killarrow, shorten >=3pt, shorten <=3pt] (b-7) -- (b-5);
 
-                        % X on victim
-                        \node[font=\sffamily\scriptsize\bfseries, text=traitor] at ($(b-5)+(0.25, 0.2)$) {$\times$};
 
-                        % Annotation
-                        \node[font=\sffamily\tiny, text=traitor, align=center] at (\pw/2, 0.15) {Traitors coordinate\\[-1pt]to murder player 5};
                     \end{scope}
 
                     \pause
                     % ── Panel C: Day (Banishment) ──
                     \begin{scope}[shift=(P3)]
                         %\draw[draw=black!20, fill=white, rounded corners=3pt] (-0.3, -0.3) rectangle (\pw+0.3, \ph+0.3);
-                        \node[panellabel] at (0, \ph+0.15) {C};
                         \node[caption] at (\pw/2, \ph-0.05) {Day: Banishment};
 
                         \pgfmathsetmacro{\cx}{\pw/2}
@@ -191,10 +179,7 @@
                         \draw[votearrow, traitor, shorten >=3pt, shorten <=3pt] (c-3) -- (c-2);
                         \draw[votearrow, traitor, shorten >=3pt, shorten <=3pt] (c-7) -- (c-2);
 
-                        % Banished marker
-                        \node[font=\sffamily\tiny\bfseries, text=warn, anchor=south] at ($(c-2)+(0, 0.3)$) {banished};
 
-                        \node[font=\sffamily\tiny, text=black!50, align=center] at (\pw/2, 0.15) {All players vote publicly\\[-1pt]Most votes $\to$ eliminated};
                     \end{scope}
 
                 \end{tikzpicture}
@@ -297,16 +282,16 @@
         \begin{tikzpicture}[
                 >=Stealth,
                 font=\sffamily,
-                player/.style={circle, minimum size=12pt, inner sep=0pt, line width=0.6pt,
-                font=\sffamily\scriptsize\bfseries, text=white},
+                player/.style={circle, minimum size=15pt, inner sep=0pt, line width=0.6pt,
+                font=\sffamily\footnotesize\bfseries, text=white},
                 fnode/.style={player, fill=faithful, draw=faithful!70},
                 tnode/.style={player, fill=traitor, draw=traitor!70},
                 dnode/.style={player, fill=dead, draw=dead!80, opacity=0.4,
-                font=\sffamily\scriptsize\bfseries, text=black!60},
+                font=\sffamily\footnotesize\bfseries, text=black!60},
                 votearrow/.style={->, line width=0.5pt, opacity=0.6},
                 killarrow/.style={->, line width=1.0pt, traitor, opacity=0.8},
                 panellabel/.style={font=\sffamily\footnotesize\bfseries, anchor=north west},
-                caption/.style={font=\sffamily\scriptsize, text=black!60, align=center},
+                caption/.style={font=\sffamily\scriptsize, text opacity=0, align=center},
                 scale=1.5,
                 transform shape,
                 ]
@@ -392,16 +377,16 @@
 \begin{tikzpicture}[
     >=Stealth,
     font=\sffamily,
-    player/.style={circle, minimum size=12pt, inner sep=0pt, line width=0.6pt,
-                   font=\sffamily\scriptsize\bfseries, text=white},
+    player/.style={circle, minimum size=15pt, inner sep=0pt, line width=0.6pt,
+                   font=\sffamily\footnotesize\bfseries, text=white},
     fnode/.style={player, fill=faithful, draw=faithful!70},
     tnode/.style={player, fill=traitor, draw=traitor!70},
     dnode/.style={player, fill=dead, draw=dead!80, opacity=0.4,
-                  font=\sffamily\scriptsize\bfseries, text=black!60},
+                  font=\sffamily\footnotesize\bfseries, text=black!60},
     votearrow/.style={->, line width=0.5pt, opacity=0.6},
     killarrow/.style={->, line width=1.0pt, traitor, opacity=0.8},
     panellabel/.style={font=\sffamily\footnotesize\bfseries, anchor=north west},
-    caption/.style={font=\sffamily\scriptsize, text=black!60, align=center},
+    caption/.style={font=\sffamily\scriptsize, text opacity=0, align=center},
     scale=.7,
     transform shape,
 ]
@@ -486,8 +471,6 @@
     \draw[votearrow, traitor, shorten >=3pt, shorten <=3pt] (c-3) -- (c-2);
     \draw[votearrow, traitor, shorten >=3pt, shorten <=3pt] (c-7) -- (c-2);
 
-    % Banished marker
-    \node[font=\sffamily\tiny\bfseries, text=warn, anchor=south] at ($(c-2)+(0, 0.3)$) {banished};
 \end{scope}
 
 % ── Panel C: Day (Banishment) ──
@@ -516,7 +499,6 @@
     \draw[votearrow, traitor, shorten >=3pt, shorten <=3pt] (c-7) -- (c-4);
 
     % Banished marker
-    \node[font=\sffamily\tiny\bfseries, text=warn, anchor=south] at ($(c-4)+(.7, -.1)$) {murdered};
 \end{scope}
 
 \begin{scope}[shift=(P5)]
@@ -548,7 +530,6 @@
     \draw[votearrow, traitor, shorten >=3pt, shorten <=3pt] (c-7) -- (c-4);
 
     % Banished marker
-    \node[font=\sffamily\tiny\bfseries, text=warn, anchor=south] at ($(c-7)+(-.2, 0.3)$) {banished};
 \end{scope}
 
 \begin{scope}[shift=(P6)]
@@ -574,7 +555,6 @@
     \draw[votearrow, traitor, shorten >=3pt, shorten <=3pt] (c-3) -- (c-4);
 
     % Banished marker
-    \node[font=\sffamily\tiny\bfseries, text=warn, anchor=south] at ($(c-4)+(.7, -.1)$) {murdered};
 \end{scope}
 
 \draw[->, line width=0.8pt, opacity=0.6] (P1) + (\pw*.9, \ph/2) -- ($(P2) + (\pw/10, \ph/3)$)
@@ -601,13 +581,13 @@
 \begin{tikzpicture}[
     >=Stealth,
     font=\sffamily,
-    player/.style={circle, minimum size=12pt, inner sep=0pt, line width=0.6pt,
-                   font=\sffamily\scriptsize\bfseries, text=white},
+    player/.style={circle, minimum size=15pt, inner sep=0pt, line width=0.6pt,
+                   font=\sffamily\footnotesize\bfseries, text=white},
     fnode/.style={player, fill=faithful, draw=faithful!70},
     tnode/.style={player, fill=traitor, draw=traitor!70},
     votearrow/.style={->, line width=0.5pt, opacity=0.6,
                       shorten >=7pt, shorten <=7pt},
-    caption/.style={font=\sffamily\scriptsize, text=black!60, align=center},
+    caption/.style={font=\sffamily\scriptsize, text opacity=0, align=center},
     panelbg/.style={},
     scale=1.3,
     transform shape,
@@ -706,16 +686,16 @@
 \begin{tikzpicture}[
     >=Stealth,
     font=\sffamily,
-    player/.style={circle, minimum size=12pt, inner sep=0pt, line width=0.6pt,
-                   font=\sffamily\scriptsize\bfseries, text=white},
+    player/.style={circle, minimum size=15pt, inner sep=0pt, line width=0.6pt,
+                   font=\sffamily\footnotesize\bfseries, text=white},
     fnode/.style={player, fill=faithful, draw=faithful!70},
     tnode/.style={player, fill=traitor, draw=traitor!70},
     dnode/.style={player, fill=dead, draw=dead!80, opacity=0.4,
-                  font=\sffamily\scriptsize\bfseries, text=black!60},
+                  font=\sffamily\footnotesize\bfseries, text=black!60},
     votearrow/.style={->, line width=0.5pt, opacity=0.6},
     killarrow/.style={->, line width=1.0pt, traitor, opacity=0.8},
     panellabel/.style={font=\sffamily\footnotesize\bfseries, anchor=north west},
-    caption/.style={font=\sffamily\scriptsize, text=black!60, align=center},
+    caption/.style={font=\sffamily\scriptsize, text opacity=0, align=center},
     scale=.7,
     transform shape,
 ]
@@ -800,8 +780,6 @@
     \draw[votearrow, traitor, shorten >=3pt, shorten <=3pt] (c-3) -- (c-2);
     \draw[votearrow, traitor, shorten >=3pt, shorten <=3pt] (c-7) -- (c-2);
 
-    % Banished marker
-    \node[font=\sffamily\tiny\bfseries, text=warn, anchor=south] at ($(c-2)+(0, 0.3)$) {banished};
 \end{scope}
 
 
@@ -834,7 +812,6 @@
     \draw[votearrow, traitor, shorten >=3pt, shorten <=3pt] (c-7) -- (c-2);
 
     % Banished marker
-    \node[font=\sffamily\tiny\bfseries, text=warn, anchor=south] at ($(c-7)+(-.2, 0.3)$) {banished};
 \end{scope}
 
 \draw[->, line width=0.8pt, opacity=0.6] (P1) + (\pw*.9, \ph/2) -- ($(P2) + (\pw/10, \ph/3)$)
@@ -873,13 +850,13 @@
 \begin{tikzpicture}[
     >=Stealth,
     font=\sffamily,
-    player/.style={circle, minimum size=12pt, inner sep=0pt, line width=0.6pt,
-                   font=\sffamily\scriptsize\bfseries, text=white},
+    player/.style={circle, minimum size=15pt, inner sep=0pt, line width=0.6pt,
+                   font=\sffamily\footnotesize\bfseries, text=white},
     fnode/.style={player, fill=faithful, draw=faithful!70},
     tnode/.style={player, fill=traitor, draw=traitor!70},
     votearrow/.style={->, line width=0.5pt, opacity=0.6,
                       shorten >=7pt, shorten <=7pt},
-    caption/.style={font=\sffamily\scriptsize, text=black!60, align=center},
+    caption/.style={font=\sffamily\scriptsize, text opacity=0, align=center},
     panelbg/.style={},
     scale=1.3,
     transform shape,
@@ -995,8 +972,8 @@ Vote-Left with Punishment constitutes a BNE of \(\mathrm{TG}(n, m)\) for every s
 \begin{tikzpicture}[
     >=Stealth,
     font=\sffamily,
-    player/.style={circle, minimum size=12pt, inner sep=0pt, line width=0.6pt,
-                   font=\sffamily\scriptsize\bfseries, text=white},
+    player/.style={circle, minimum size=15pt, inner sep=0pt, line width=0.6pt,
+                   font=\sffamily\footnotesize\bfseries, text=white},
     fnode/.style={player, fill=faithful, draw=faithful!70},
     tnode/.style={player, fill=traitor, draw=traitor!70},
     votearrow/.style={->, line width=0.5pt, opacity=0.6,

@@ -27,12 +27,12 @@ SOLARIZED_GRID = "#EEE8D5"
 plt.rcParams.update(
     {
         "font.family": "serif",
-        "font.size": 14,
-        "axes.titlesize": 14,
-        "axes.labelsize": 13,
-        "xtick.labelsize": 12,
-        "ytick.labelsize": 12,
-        "legend.fontsize": 12,
+        "font.size": 16,
+        "axes.titlesize": 16,
+        "axes.labelsize": 15,
+        "xtick.labelsize": 14,
+        "ytick.labelsize": 14,
+        "legend.fontsize": 14,
         "figure.dpi": 300,
         "savefig.dpi": 300,
         "savefig.bbox": "tight",
