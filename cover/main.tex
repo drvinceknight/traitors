@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+
+\newcommand{\commonpath}{/Users/smavak/common/signature}
+\newcommand{\signaturepath}{\commonpath/main.png}
+\newcommand{\logopath}{\commonpath/cardiff-logo.png}
+
+\begin{document}
+
+\begin{flushright}
+  \includegraphics[width=4cm]{\logopath}
+\end{flushright}
+
+\vspace{1em}
+
+Dear Editors,
+
+\emph{Journal of the Operational Research Society}
+
+I am pleased to submit my manuscript, ``The Vote-Left Equilibrium: A
+Deterministic Coordination Strategy for the Faithful in The Traitors,'' for
+consideration in the \emph{Journal of the Operational Research Society}.
+
+Social deduction games, in which an informed minority faces an uninformed
+majority, are a natural setting for studying voting and the use of public
+information under uncertainty. The recurring decision facing the uninformed
+majority is how to vote. Random voting is known to be optimal under a
+simultaneous-signal protocol, but when votes are cast individually a random
+vote is indistinguishable from a strategic one, and the majority is left
+exposed to coordinated collusion by the minority. The manuscript resolves this
+tension. I introduce the Vote-Left protocol, a deterministic cyclic voting rule
+that reproduces the uniform banishment distribution of random voting while
+making any deviation immediately identifiable. Combined with a simple
+punishment rule, Vote-Left is a Perfect Bayesian Equilibrium for every state
+that arises in the televised game, and together with the colluders' optimal
+late-game response it is a Perfect Bayesian Equilibrium of the full game. Across
+the configurations played on television it raises the uninformed majority's
+winning probability by a factor of approximately three over random voting under
+collusion.
+
+The work is, I believe, well suited to the \emph{Journal of the Operational
+Research Society}. It combines game-theoretic modelling with an applied,
+data-grounded analysis of an interactive decision problem, and it pairs the
+theory with exact computation and Monte Carlo simulation. All numerical results
+are reproducible from \texttt{backstab}, an open-source, tested Python library
+released alongside the manuscript, which provides exact rational arithmetic for
+the recurrences and a simulation engine for the game under arbitrary voting
+strategies. This emphasis on reproducible, reusable software is consistent with
+the journal's interest in transparent and practically useful operational
+research.
+
+The manuscript is original, has not been published elsewhere, and is not under
+consideration by any other journal. I have no conflicts of interest to declare.
+
+As potential referees, I suggest the following, none of whom is a recent
+collaborator:
+
+\begin{itemize}
+  \item \textbf{Elchanan Mossel} (Massachusetts Institute of Technology):
+    co-author of the foundational theoretical study of the Mafia game, on which
+    the present analysis builds.
+  \item \textbf{Mark Braverman} (Princeton University): co-author of the same
+    foundational study and an expert on coalitions and information in voting
+    games.
+  \item \textbf{Piotr Migda\l{}}: author of the recurrence for the Mafia game
+    that the manuscript restates and extends.
+  \item \textbf{Marc Kilgour} (Wilfrid Laurier University): operational
+    research and game theory, with expertise in voting and conflict models.
+\end{itemize}
+
+Thank you for considering my submission.
+
+With kind regards,
+
+\includegraphics[width=3cm]{\signaturepath}
+
+Professor Vince Knight
+
+\end{document}
