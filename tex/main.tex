@@ -45,7 +45,9 @@ Equilibrium for every state with \(n_t > 2m_t + 2\), a region that
 contains every televised configuration. We characterise the Traitors'
 best response in the late-game phase (\(n_t \leq 2m_t + 2\)): deviate
 via collusion once the Faithful no longer have enough votes to guarantee
-punishment. Across the configurations played on television, Vote-Left
+punishment; Vote-Left together with this optimal deviation is a Perfect
+Bayesian Equilibrium of the full game. Across the configurations played on
+television, Vote-Left
 raises the Faithful's winning probability by a factor of approximately
 three over random voting under collusion.
 \end{abstract}
@@ -68,7 +70,7 @@ The natural baseline strategy for the Faithful is to vote at random.
 Braverman, Etesami and Mossel \cite{braverman2008} showed that, under a
 simultaneous-signal randomisation protocol, random voting is in fact
 optimal for the citizens in Mafia, and Migda\l{}
-\cite{migdal2010} subsequently derived a closed-form expression for the
+\cite{migdal2010} subsequently derived an exact recurrence for the
 winning probability under mutual random play. Wang \cite{wang2024} then
 showed that when votes are cast individually the Traitors can substantially
 improve their odds through coordinated collusion: an individual random
@@ -78,16 +80,6 @@ Faithful are therefore caught in a tension between the optimality of random
 voting in the abstract simultaneous-signal model and the vulnerability of
 random voting in the actual game played on television.
 
-We introduce the \emph{Vote-Left protocol} to resolve this tension. Every
-player votes for the next surviving player in a fixed cyclic ordering, one
-instance of a broader class of single-cycle derangements that share the
-same properties. Under full compliance the protocol reproduces the uniform
-expectation of random voting, so the day-phase distribution is unchanged. At
-the same time, any deviation from the protocol is immediately detectable.
-Combined with a punishment rule, Vote-Left constitutes a Perfect Bayesian
-Equilibrium (PBE) for every state with \(n_t > 2m_t + 2\), and we
-characterise the Traitors' optimal deviation timing in the late-game phase.
-
 \subsection*{Contributions and outline}
 
 This paper makes four contributions. First, we introduce the Vote-Left
@@ -95,12 +87,15 @@ protocol and show that, combined with a punishment rule, it constitutes a
 Perfect Bayesian Equilibrium for every state with \(n_t > 2m_t + 2\)
 (Section~\ref{sec:equilibrium}). Second, we characterise the late-game
 phase \(n_t \leq 2m_t + 2\) in which Traitor deviation becomes rational,
-and define the optimal late-game strategy \(\sigma^\dagger\)
-(Section~\ref{sec:timing}). Third, we show that Vote-Left raises the
+and show that the profile \(\sigma^\dagger\), which couples Vote-Left with the
+Traitors' optimal late-game collusion, is a Perfect Bayesian Equilibrium of the
+full game (Section~\ref{sec:timing}, Theorem~\ref{thm:spe}). Third, we show that Vote-Left raises the
 Faithful's winning probability by a factor of approximately three relative
-to random voting under collusion. Fourth, we identify three recurrence
-relationships (one from~\cite{migdal2010}) that give the Traitor win probability
-under different play strategies.
+to random voting under collusion. Fourth, we derive exact recurrences for
+the Traitor win probability under each strategy profile: one due to
+Migda\l{}~\cite{migdal2010} for mutual random play, and two new ones for
+random voting with collusion and for Vote-Left with optimal Traitor deviation
+(Propositions~\ref{prop:migdal}--\ref{prop:vlopt}).
 
 We release \texttt{backstab},
 an open-source Python library. It provides exact
@@ -109,7 +104,7 @@ rational arithmetic for all three recurrences
 engine for simulating a Traitors game under any combination of
 voting strategies. Releasing documented, tested software alongside a
 paper is now regarded as a component of good scientific practice
-\cite{wilson2014,taschuk2017}, and all numerical results in this paper
+\cite{taschuk2017, wilson2014}, and all numerical results in this paper
 are fully reproducible from the library and the accompanying scripts.
 
 A typical season features $n \in \{20, \ldots, 25\}$ players with
@@ -152,7 +147,7 @@ player banished, ties broken uniformly at random, and the banished player's
 role revealed) and a night phase (the Traitors murder one Faithful). The
 Faithful win when all Traitors have been banished; the Traitors win as soon
 as parity is reached (\(|T| \geq |F|\)). We suppress elements of the television
-show such missions, shields, and
+show such as missions, shields, and
 recruitment and the end game, all of which are discussed briefly in
 Section~\ref{sec:discussion}.
 Figure~\ref{fig:game} summarises the game structure and contrasts random
@@ -165,7 +160,7 @@ voting with Vote-Left.
         \caption{\textbf{The Traitors game and voting strategies.}
         \textbf{A,} Eight players (F for Faithful in blue, T for Traitor in red)
         with two Traitors. \textbf{B,} Night phase: the
-        Traitors coordinate to murder a Faithful (player 5).
+        Traitors decide to murder a Faithful (player 5).
         \textbf{C,} Day phase: the public vote leads to banishment.
         \textbf{D,} Under random voting, Traitor collusion (the two
         red arrows converging on player 1) is indistinguishable from
@@ -298,8 +293,10 @@ Faithful at night.
 
 \subsection{Deviation payoff analysis}
 
-We compare a player's exact expected payoffs under compliance and under
-deviation from \(\sigma^*\). 
+We compare a player's winning probability under compliance with that under
+deviation from \(\sigma^*\). In each case the key observation is that a detected
+deviation leads to certain banishment, and hence a winning probability of zero,
+whereas compliance leaves the winning probability strictly positive.
 
 \begin{lemma}[Faithful incentive compatibility]\label{lemma:faithful}
 Under \(\sigma^*\), a Faithful player has no profitable deviation.
@@ -335,15 +332,34 @@ Since banishment prevents victory, \(i\)'s winning probability is 0, whereas
 under compliance it is strictly positive. Thus deviation is irrational.
 \end{proof}
 
-\begin{theorem}[Bayesian Nash Equilibrium (BNE)]\label{thm:pbe}
-\(\sigma^*\) constitutes a BNE of \(\mathrm{TG}(n, m)\) for every state with
-\(n > 2m + 2\).
+\begin{remark}[Equilibrium concept]\label{rem:concept}
+The game has incomplete information: nature assigns the roles, and although a
+banishment or murder reveals the role of the player it removes, the roles of the
+surviving players stay hidden until the game is decided. The Faithful therefore
+act under genuine role uncertainty throughout, and the appropriate refinement of
+Nash equilibrium is not subgame perfection but its incomplete-information
+counterpart, the Perfect Bayesian Equilibrium (PBE)
+\cite{fudenberg1991}. Because Vote-Left and the
+punishment trigger condition only on public information, never on beliefs about
+who the remaining Traitors are, the profile is belief-independent: any consistent
+belief system supports it, so we need only verify sequential rationality, which
+we do directly.
+\end{remark}
+
+\begin{theorem}[Vote-Left equilibrium on the main game]\label{thm:pbe}
+For every state with \(n > 2m + 2\), the profile \(\sigma^*\) is sequentially
+rational, and hence constitutes a Perfect Bayesian Equilibrium of
+\(\mathrm{TG}(n, m)\) for as long as play remains in the region \(n > 2m + 2\).
 \end{theorem}
 
 \begin{proof}
-Sequential rationality follows from Lemmas~\ref{lemma:faithful}
-and~\ref{lemma:traitor}: no player can profitably deviate given the prescribed
-strategies.
+By Remark~\ref{rem:concept} it suffices to verify sequential rationality.
+Lemmas~\ref{lemma:faithful} and~\ref{lemma:traitor} show that no player,
+Faithful or Traitor, has a profitable deviation in any state with
+\(n > 2m + 2\): a deviation is detected and punished with certain banishment,
+which yields a winning probability of zero, whereas compliance yields a strictly
+positive winning probability. Belief consistency is automatic, so \(\sigma^*\)
+is a PBE.
 \end{proof}
 
 \section{Traitor deviation timing}\label{sec:timing}
@@ -362,8 +378,9 @@ punishment round, so the punishment threat ceases to be credible and
 deviation becomes individually rational.
 
 \textbf{Optimal late-game strategy.} We define \(\sigma^\dagger\) as the
-strategy that complies with Vote-Left whenever \(n_t > 2m_t + 2\) and
-deviates via full collusion when \(n_t \leq 2m_t + 2\). For
+strategy profile in which the Faithful play Vote-Left with Punishment
+(Definition~\ref{def:equil}) while the Traitors comply with Vote-Left whenever
+\(n_t > 2m_t + 2\) and deviate via full collusion when \(n_t \leq 2m_t + 2\). For
 the televised range \(m_t \in \{2, 3, 4\}\) the late-game threshold is
 \(n_t \leq 6\), \(8\), or \(10\) respectively, corresponding to one to
 three rounds near the end of a typical season. We assess the empirical
@@ -509,8 +526,7 @@ Proposition~\ref{prop:migdal}.
 \begin{proposition}[Traitor win probability under \(\sigma^\dagger\)]
 \label{prop:vlopt}
 Let \(w_{\dagger}(n, m)\) denote the Traitor win probability under
-Vote-Left with the optimal Traitor strategy \(\sigma^\dagger\), starting
-from state \((n, m)\). Then
+\(\sigma^\dagger\), starting from state \((n, m)\). Then
 \begin{equation}\label{eq:vlopt}
 w_{\dagger}(n, m) \;=\;
 \begin{cases}
@@ -533,10 +549,48 @@ average, are absorbed by \(\sigma^\dagger\) into the Traitor-win region
 \(w_\dagger = 1\) because optimal collusion forces the Faithful banishment.
 \end{proof}
 
+\subsection{Equilibrium of the full game}\label{sec:fullgame}
+
+Theorem~\ref{thm:pbe} establishes equilibrium play only while \(n > 2m + 2\),
+because under \(\sigma^*\) the Traitors comply in every state and, by the
+late-game structure above, compliance ceases to be rational once
+\(n \leq 2m + 2\). The profile \(\sigma^\dagger\) repairs this: it differs from
+\(\sigma^*\) only in that the Traitors switch from compliance to collusion at the
+late-game threshold, and this is enough to make it an equilibrium of the entire
+game.
+
+\begin{theorem}[Vote-Left equilibrium of the full game]\label{thm:spe}
+For every state \((n, m)\), the profile \(\sigma^\dagger\) is a Perfect Bayesian
+Equilibrium of \(\mathrm{TG}(n, m)\).
+\end{theorem}
+
+\begin{proof}
+By Remark~\ref{rem:concept} it suffices to verify sequential rationality at
+every state; belief consistency is automatic. We split on the late-game
+threshold.
+
+\emph{Main game (\(n > 2m + 2\)).} Here \(\sigma^\dagger\) prescribes compliance
+for every player and coincides with \(\sigma^*\), so Theorem~\ref{thm:pbe}
+applies directly: no player, Faithful or Traitor, has a profitable deviation.
+
+\emph{Late game (\(n \leq 2m + 2\)).} By Proposition~\ref{prop:vlopt} we have
+\(w_\dagger(n, m) = 1\): under \(\sigma^\dagger\) the Traitors collude, force the
+banishment of a Faithful, and reach parity, so every surviving Traitor wins with
+probability one. No deviation can exceed this maximal payoff, so no Traitor can
+improve. The Faithful, by contrast, win with probability zero whatever they do,
+since the Traitors win with certainty; they are therefore indifferent across all
+continuations, and Vote-Left is a (weak) best response.
+
+No player has a profitable deviation in either region, so \(\sigma^\dagger\) is
+sequentially rational at every state and hence a Perfect Bayesian Equilibrium.
+\end{proof}
+
 \section{Numerical evaluation}\label{sec:sim}
 
-In this section we bring the exact analysis of
-Sections~\ref{sec:equilibrium} and~\ref{sec:timing} together with Monte
+In this section we bring the exact recurrences of
+Sections~\ref{sec:equilibrium} and~\ref{sec:timing}
+(equations~\eqref{eq:migdal},~\eqref{eq:rvc}, and~\eqref{eq:vlopt}) together
+with Monte
 Carlo simulation, in order to assess robustness across game sizes and to
 quantify how Vote-Left changes the Faithful's winning probability. The
 simulation loop is shown in Figure~\ref{fig:simulation}; compliance
@@ -564,7 +618,8 @@ intervals.}
 
 
 Figure~\ref{fig:strategy_progression} illustrates the strategic
-progression. Starting from mutual random voting (RV), the Traitors'
+progression as a sequence of best responses (BR). Starting from mutual random
+voting (RV), the Traitors'
 best response is to collude (\(\sigma^\ddagger\), RV+C), which drives
 the Faithful win rate sharply downward; the Faithful best-respond by
 adopting Vote-Left (VL), which restores the compliance baseline and
@@ -599,6 +654,18 @@ win rate relative to \(\sigma^\ddagger\). Panels D--E show that
 VL+Comp recovers the compliance baseline and that \(\sigma^\dagger\)
 (VL+Opt) erodes it only modestly in the late-game phase.
 
+Each panel of Figure~\ref{fig:strategy} rises in a sawtooth rather than
+smoothly: adding a single Faithful, moving from an odd \(n\) to the even
+\(n + 1\), can \emph{lower} the Faithful win rate. The reason is parity, not the
+voting rule. A completed round removes exactly two players, so the parity of
+\(n\) is fixed for the whole game; an even-\(n\) game can therefore reach the
+exact tie \(n_t = 2 m_t\) that Remark~\ref{rem:boundary} awards to the Traitors,
+whereas an odd-\(n\) game cannot, and must descend one round further to the
+strict majority \(n_t = 2 m_t - 1\), handing the Faithful an extra round in which
+to banish a Traitor. For example, under random voting with a single Traitor the
+Faithful win probability falls from \(1/3\) at \(n = 3\) to \(1/4\) at
+\(n = 4\), and from \(0.467\) at \(n = 5\) to \(0.375\) at \(n = 6\).
+
 Table~\ref{tab:paramsweep} reports Traitor win probabilities at seven
 configurations spanning the televised range of \emph{The Traitors}.
 Two further features stand out. First, the collusion penalty
@@ -606,16 +673,13 @@ Two further features stand out. First, the collusion penalty
 rises sharply across configurations and exceeds \(0.99\) in both
 \(m = 4\) configurations, leaving the Faithful with virtually no
 chance. Second, Vote-Left with optimal Traitor deviation
-(\textbf{VL+Opt}) holds the Traitor win rate strictly below the
-collusion baseline in every configuration; equivalently, it restores
-the Faithful's winning probability by a factor of approximately three
-at \((n, m) \in \{(22, 3), (20, 3)\}\) and by a factor of \(40\) or
-more when \(m = 4\), where the collusion baseline is close to one.
-This effect is further visible in Figure~\ref{fig:strategy_ratios} which quantifies the Traitor gain from
-\(\sigma^\dagger\) relative to each alternative; at the televised
-configurations with \(m = 3\) the ratio of Faithful win rates under
-VL+Opt and \(\sigma^\ddagger\) is approximately three, and exceeds
-forty when \(m = 4\).
+(\(\sigma^\dagger\), \textbf{VL+Opt}) holds the Traitor win rate strictly below
+the collusion baseline in every configuration. Figure~\ref{fig:strategy_ratios}
+quantifies this gain relative to each alternative: against \(\sigma^\ddagger\)
+(\textbf{RV+C}), Vote-Left restores the Faithful's winning probability by a
+factor of approximately three at the televised \(m = 3\) configurations
+(\((n, m) \in \{(22, 3), (20, 3)\}\)), and by a factor of forty or more when
+\(m = 4\), where the collusion baseline is close to one.
 
 \begin{figure}[hbtp!]
 \centering
@@ -744,10 +808,12 @@ analysis.
 
 Vote-Left is a deterministic cyclic voting rule that reproduces the
 uniform marginal of random voting while making any deviation observable.
-It constitutes a BNE for every state with \(n_t > 2m_t + 2\)
-(Theorem~\ref{thm:pbe}), and raises the Faithful's winning probability
-by a factor of approximately three over random voting under collusion
-across the configurations played on television.
+It constitutes a Perfect Bayesian Equilibrium for every state with
+\(n_t > 2m_t + 2\) (Theorem~\ref{thm:pbe}); together with the Traitors'
+optimal late-game collusion it forms a Perfect Bayesian Equilibrium of the
+full game (Theorem~\ref{thm:spe}), and it raises the Faithful's winning
+probability by a factor of approximately three over random voting under
+collusion across the configurations played on television.
 
 The Traitors' best response is to comply throughout the main game and
 deviate via collusion in the late-game phase (\(n_t \leq 2m_t + 2\)),
